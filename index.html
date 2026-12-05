@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI Creations</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#262a33; --text:#e9ebef; --muted:#9aa1ad; --accent:#7cc4ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:1040px; margin:0 auto; padding:56px 20px 80px; }
+  h1 { font-size:clamp(2rem,5vw,3rem); margin:0 0 8px; letter-spacing:-0.02em; }
+  .intro { color:var(--muted); margin:0 0 40px; max-width:60ch; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+  .card { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; color:inherit; text-decoration:none; transition:border-color .15s, transform .15s; }
+  .card:hover, .card:focus-visible { border-color:var(--accent); transform:translateY(-2px); }
+  .card:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .thumb { aspect-ratio:16/9; width:100%; object-fit:cover; background:#222630; display:block; }
+  .body { padding:16px 18px 18px; }
+  .body h2 { font-size:1.1rem; margin:0 0 6px; }
+  .body p { margin:0 0 12px; color:var(--muted); font-size:.95rem; }
+  .tag { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--muted); }
+  footer { margin-top:56px; color:var(--muted); font-size:.85rem; }
+  @media (prefers-reduced-motion: reduce) { .card { transition:none; } .card:hover { transform:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>My AI Creations</h1>
+  <p class="intro">Apps, games and sites I've built with AI. Click any card to try it.</p>
+  <div class="grid" id="grid"></div>
+  <footer>Made with help from AI.</footer>
+</main>
+<script>
+// To add a creation: copy one { ... } block, change the values, save.
+// "image" is optional: put a picture in the images folder and write "images/yourfile.png".
+const projects = [
+  {
+    title: "Example Game",
+    description: "Replace this with a short description of your first creation.",
+    link: "https://example.com",
+    type: "Game",
+    image: ""
+  },
+];
+
+const grid = document.getElementById("grid");
+for (const p of projects) {
+  const a = document.createElement("a");
+  a.className = "card";
+  a.href = p.link;
+  a.target = "_blank";
+  a.rel = "noopener";
+  if (p.image) {
+    const img = document.createElement("img");
+    img.className = "thumb"; img.src = p.image; img.alt = ""; img.loading = "lazy";
+    a.append(img);
+  } else {
+    const ph = document.createElement("div"); ph.className = "thumb"; a.append(ph);
+  }
+  const body = document.createElement("div"); body.className = "body";
+  const h = document.createElement("h2"); h.textContent = p.title;
+  const d = document.createElement("p"); d.textContent = p.description;
+  const t = document.createElement("span"); t.className = "tag"; t.textContent = p.type;
+  body.append(h, d, t); a.append(body); grid.append(a);
+}
+</script>
+</body>
+</html>
