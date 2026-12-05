@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The UFO Iceberg: Government UAP Evidence</title>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--sky:#0b1b33;--w1:#0e4a73;--w2:#0a2f55;--w3:#071c3a;--w4:#040e22;--w5:#02060f;--txt:#e8f3ff;--mut:#9bb6d3;--doc:#4fd1a5;--clm:#f5b942;--skp:#7aa7ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--w5);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+header{padding:28px 18px 18px;text-align:center;background:linear-gradient(var(--sky),#16436b)}
+h1{margin:0 0 8px;font-size:clamp(26px,5vw,44px);letter-spacing:.5px}
+header p{max-width:760px;margin:0 auto 14px;color:var(--mut);line-height:1.5;font-size:15px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{border:1px solid #ffffff33;background:#ffffff10;color:var(--txt);padding:7px 14px;border-radius:99px;cursor:pointer;font-size:13px}
+.chip.on{background:#ffffff30;border-color:#fff8}
+#sea{position:relative;width:100%;overflow:hidden;background:linear-gradient(#16436b 0,#16436b 330px,var(--w1) 330px,var(--w2) 700px,var(--w3) 1400px,var(--w4) 2200px,var(--w5) 100%)}
+#berg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.line{position:absolute;left:0;right:0;top:330px;height:3px;background:#bfe6ff;opacity:.7;box-shadow:0 0 14px #8fd3ff}
+.lbl{position:absolute;left:10px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#ffffff88}
+.bub{position:absolute;bottom:-20px;border-radius:50%;border:1px solid #ffffff44;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-3200px)}}
+.node{position:absolute;width:96px;margin-left:-48px;text-align:center;z-index:2}
+.node button{all:unset;cursor:pointer;display:block;width:100%;animation:drift var(--d) ease-in-out var(--l) infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) rotate(var(--r0))}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r1))}}
+.ic{width:64px;height:64px;margin:0 auto 5px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c);background:radial-gradient(circle at 35% 30%,#ffffff30,#0006);box-shadow:0 0 18px var(--c),inset 0 0 12px #0008;transition:transform .2s}
+.node button:hover .ic,.node button:focus-visible .ic{transform:scale(1.2)}
+.ic svg{width:40px;height:40px}
+.t{font-size:11px;line-height:1.25;text-shadow:0 1px 3px #000;color:#fff}
+.node.dim{opacity:.12;pointer-events:none}
+#meter{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:5;font-size:11px;background:#000a;padding:8px 10px;border-radius:10px;text-align:right;border:1px solid #fff2}
+#panel{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#06142b;border-top:2px solid var(--c,#4fd1a5);padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .3s;max-height:70vh;overflow:auto;box-shadow:0 -10px 40px #000a}
+#panel.open{transform:none}
+#panel .in{max-width:760px;margin:0 auto}
+.badge{display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:99px;color:#04101f;background:var(--c);font-weight:700}
+#panel h2{margin:8px 0 2px;font-size:22px}
+.meta{color:var(--mut);font-size:13px;margin-bottom:10px}
+#panel p{line-height:1.55;margin:0 0 14px}
+.go{display:inline-block;background:var(--c);color:#04101f;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:700;font-size:14px}
+#x{position:absolute;right:14px;top:10px;all:unset;cursor:pointer;font-size:26px;color:#fff;padding:4px 10px}
+footer{padding:22px 18px 40px;text-align:center;color:var(--mut);font-size:13px;line-height:1.5;background:var(--w5)}
+@media (prefers-reduced-motion:reduce){.node button,.bub{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>🛸 The UFO Iceberg</h1>
+<p>Government UAP evidence, sorted by depth. The deeper you dive, the stranger and less verified it gets. Everything here comes from official releases (like WAR.GOV/UFO, AARO and Congress) or is labeled as a claim. Tap any floating item to open it.</p>
+<div class="chips" id="chips"></div>
+</header>
+<main id="sea"><svg id="berg" viewBox="0 0 1000 3000" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".12" stop-color="#bfe8ff" stop-opacity=".35"/><stop offset="1" stop-color="#5aa8e0" stop-opacity=".05"/></linearGradient></defs>
+<polygon fill="url(#ig)" points="430,300 470,210 520,250 560,160 610,230 650,290 690,330 880,520 940,900 990,1500 900,2100 800,2600 620,2900 450,2950 250,2750 120,2300 40,1700 90,1100 170,600 330,380 400,330"/></svg>
+<div class="line"></div>
+<div id="layer"></div>
+</main>
+<div id="meter">Surface</div>
+<div id="panel" role="dialog" aria-live="polite"><button id="x" aria-label="Close">×</button><div class="in"><span class="badge" id="pb"></span><h2 id="pt"></h2><div class="meta" id="pm"></div><p id="pd"></p><a class="go" id="pl" target="_blank" rel="noopener">Open source ↗</a></div></div>
+<footer>Unidentified does not mean extraterrestrial. The files document real, unexplained sightings, but none of the sources here prove alien origin. The Pentagon, NASA and AARO state they have found no verifiable evidence of that. Claims and skeptic views are labeled so you can judge for yourself.</footer>
+<script>
+var TIERS=["Surface","Shallows","Twilight","Deep","Abyss"];
+var COL={doc:"#4fd1a5",claim:"#f5b942",skeptic:"#7aa7ff"};
+var LAB={doc:"Documented",claim:"Claim",skeptic:"Skeptic / official denial"};
+var D=[
+{t:"WAR.GOV/UFO PURSUE portal",k:"doc",i:"doc",tier:0,date:"May 8, 2026",d:"The Department of War opened a public portal of declassified UAP records. The first drop had 162 files (82 Pentagon, 56 FBI, 12 NASA, 8 State Department, plus 4 unattributed), with videos, photos and documents dating back to the late 1940s. Releases have continued on a rolling basis, reaching a seventh batch in October 2026.",u:"https://www.war.gov/UFO/"},
+{t:"Navy UFO videos reach the NYT",k:"doc",i:"video",tier:0,date:"Dec 16, 2017",d:"The New York Times revealed a secret Pentagon UFO program and Navy cockpit video of unidentified objects, the story that put UAP back in mainstream view.",u:"https://www.nytimes.com/2017/12/16/us/politics/unidentified-flying-object-navy.html"},
+{t:"AARO: the official UAP office",k:"doc",i:"hall",tier:0,date:"Ongoing",d:"The All-domain Anomaly Resolution Office leads the U.S. government’s UAP work with a data-driven scientific framework. It publishes historical reviews and case records.",u:"https://www.aaro.mil/"},
+{t:"Grusch testifies to Congress",k:"claim",i:"person",tier:1,date:"Jul 26, 2023",d:"Former intelligence officer David Grusch told a House panel he was informed of a multi-decade crash-retrieval and reverse-engineering program, based on interviews with about 40 witnesses. He offered no public physical evidence and the Pentagon says it has found nothing to substantiate it.",u:"https://en.wikipedia.org/wiki/David_Grusch_UFO_whistleblower_claims"},
+{t:"Most sightings come from military pilots",k:"doc",i:"eye",tier:1,date:"May 2026 files",d:"ABC News reported that the lion’s share of the sightings in the newly released files come from military pilots, with some reports dating to the late 1940s.",u:"https://www.goodmorningamerica.com/news/story/pentagon-begins-release-decades-unresolved-ufo-files-132780534"},
+{t:"Apollo & Skylab crew reports",k:"doc",i:"moon",tier:1,date:"1969–1973",d:"The first release includes records tied to Apollo 11, 12 and 17 and a 1973 Skylab technical crew debriefing mentioning flashing lights outside the station. One lunar photo shows tiny dots that analysts say could be film blemishes.",u:"https://earthsky.org/?p=545568"},
+{t:"Infrared footage over conflict zones",k:"doc",i:"video",tier:1,date:"Release 2 · May 22, 2026",d:"The second batch added videos, including infrared imagery from a U.S. military platform in CENTCOM’s area in 2022 and a 2024 clip logged as “UAP USO Formation CALLSIGN.” The Pentagon says there is no proof of alien life in them.",u:"https://interestingengineering.com/culture/pentagon-uap-second-file-release-war-gov-ufo"},
+{t:"INDOPACOM football-shaped object",k:"doc",i:"orb",tier:2,date:"2024 · DOW-UAP-PR46",d:"An unresolved UAP report from U.S. Indo-Pacific Command describes a football-shaped body near Japan.",u:"https://www.itv.com/news/2026-05-08/top-secret-files-about-ufo-sightings-released-by-the-us-for-first-time"},
+{t:"Cold War Navy film analysis",k:"doc",i:"disk",tier:2,date:"Release 5 · Aug 7, 2026",d:"A Cold War-era Navy investigation could not explain objects caught on film. Analysts described them as blue-white and somewhat disk-shaped.",u:"https://lamag.com/news-and-politics/newly-released-ufo-files-reveal-navy-analysts-couldnt-explain-mysterious-objects-caught-on-film/"},
+{t:"FBI-UAP-D028 eyewitness account",k:"doc",i:"scroll",tier:3,date:"Release 5 · 2026",d:"An FBI record based on the first-hand description of two former U.S. military service members, later illustrated by the portal.",u:"https://lamag.com/news-and-politics/newly-released-ufo-files-reveal-navy-analysts-couldnt-explain-mysterious-objects-caught-on-film/"},
+{t:"Matte-black triangle (DOW-UAP-D176)",k:"doc",i:"tri",tier:2,date:"Release 7 · Oct 23, 2026",d:"A memo says two federal agents saw a silent, matte-black triangular craft after a third official spotted it with thermal gear. The batch also includes decades of sightings off Catalina Island.",u:"https://lamag.com/news/skinwalkers-and-a-silent-black-triangle-the-pentagons-latest-ufo-revelations/"},
+{t:"FBI records of 2026 sightings",k:"doc",i:"scroll",tier:3,date:"2026",d:"A new tranche includes FBI documents about sightings reported as recently as 2026, showing the files are not only historical.",u:"https://www.newsweek.com/new-ufo-files-details-fbi-records-of-2026-sightings-12296595"},
+{t:"1.7 billion hits",k:"doc",i:"hall",tier:3,date:"Release 3 · Jun 12, 2026",d:"The Department of War said WAR.GOV/UFO had received over 1.7 billion hits worldwide since launch, and published a third release of declassified and historical files.",u:"https://www.globalsecurity.org/military/library/news/2026/06/mil-260612-dod01.htm"},
+{t:"AARO: history of KONA BLUE",k:"doc",i:"scroll",tier:3,date:"AARO historical report",d:"An AARO historical research document on the origin and history of KONA BLUE, part of its review of past U.S. government UAP records. Open the PDF for the full account.",u:"https://www.aaro.mil/Portals/136/PDFs/UAP_RECORDS_RESEARCH/History_and_Origin_of_KONA_BLUE_FINAL_508.pdf"},
+{t:"House Oversight UAP hearing document",k:"doc",i:"hall",tier:2,date:"Nov 13, 2024",d:"A document submitted for the House Oversight hearing on UAP, hosted on congress.gov. Read it directly for the testimony and evidence entered into the record.",u:"https://www.congress.gov/118/meeting/house/117721/documents/HHRG-118-GO12-20241113-SD003.pdf"},
+{t:"UAP Disclosure push in Congress",k:"doc",i:"hall",tier:1,date:"2023",d:"Schumer and Rounds proposed a JFK-style UAP records act. The enacted version told the National Archives to collect government records on UAP, but dropped the broader disclosure powers.",u:"https://en.wikipedia.org/wiki/David_Grusch_UFO_whistleblower_claims"},
+{t:"Rubio: first-hand accounts",k:"claim",i:"person",tier:3,date:"Jun 2023",d:"Sen. Marco Rubio said people with first-hand knowledge had come forward to the Senate intelligence committee, possibly some of the same people Grusch referred to.",u:"https://en.wikipedia.org/wiki/David_Grusch_UFO_whistleblower_claims"},
+{t:"Skinwalkers at the Pentagon",k:"claim",i:"eye",tier:3,date:"Book / reporting",d:"The book and search topic linking the Pentagon’s UAP interest to Skinwalker Ranch. These accounts are anecdotal and unproven.",u:"https://www.google.com/search?q=skinwalkers+at+the+pentagon"},
+{t:"Source video: UAP deep dive",k:"claim",i:"video",tier:2,date:"YouTube",d:"A video you supplied for this project. I haven’t verified its claims, so check them against primary documents.",u:"https://www.youtube.com/watch?v=hRRVxw2e1E4"},
+{t:"Source video: UAP deep dive 2",k:"claim",i:"video",tier:3,date:"YouTube",d:"A second video you supplied. Treat it as commentary and compare it with official records.",u:"https://www.youtube.com/watch?v=_wBNL2ob2JE"},
+{t:"Nuremberg sky battle, 1561",k:"doc",i:"scroll",tier:4,date:"Apr 1561",d:"A broadsheet by Hans Glaser describes a mass sighting of strange celestial objects over Nuremberg, one of the oldest recorded “UFO” reports. Historians generally interpret it through weather and atmospheric phenomena.",u:"https://en.wikipedia.org/wiki/1561_celestial_phenomenon_over_Nuremberg"},
+{t:"The “sentient plasmoid” continuum",k:"claim",i:"orb",tier:4,date:"Jun 9, 2026",d:"At a Capitol press event Grusch said the government knows of several kinds of non-human life, from corporeal bipedal forms to what he called sentient plasmoid life. No evidence was presented.",u:"https://www.newsnationnow.com/space/ufo/ufo-whistleblower-david-grusch-declassified-uap-files/"},
+{t:"Mussolini’s 1933 craft",k:"claim",i:"disk",tier:4,date:"Alleged 1933–45",d:"Grusch claims to have seen documents saying Mussolini’s government recovered a non-human craft in 1933 that the U.S. obtained with Vatican help. Unverified.",u:"https://en.wikipedia.org/wiki/David_Grusch_UFO_whistleblower_claims"},
+{t:"Seven-foot bipedal creatures",k:"claim",i:"person",tier:4,date:"Release 7 · 2026",d:"The seventh batch includes anecdotal accounts of tall two-legged creatures and alleged skinwalkers. These are witness reports, not verified findings.",u:"https://lamag.com/news/skinwalkers-and-a-silent-black-triangle-the-pentagons-latest-ufo-revelations/"},
+{t:"Ex-AARO chief: “circular reporting”",k:"skeptic",i:"hall",tier:4,date:"Jan 2024",d:"Sean Kirkpatrick wrote that cover-up allegations trace back to a small interconnected group and leaked real programs, with no extraterrestrial technology behind them.",u:"https://en.wikipedia.org/wiki/David_Grusch_UFO_whistleblower_claims"},
+{t:"NASA: no evidence UAPs are ET",k:"skeptic",i:"moon",tier:3,date:"2023",d:"NASA said it has found no credible evidence of extraterrestrial life and no evidence UAPs are extraterrestrial, while it continues the search for life beyond Earth. The DoD says AARO has found nothing to substantiate crash-retrieval programs.",u:"https://en.wikipedia.org/wiki/David_Grusch_UFO_whistleblower_claims"}
+];
+function icon(n,c){var s='<svg viewBox="0 0 40 40" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">';
+var m={disk:'<ellipse cx="20" cy="24" rx="16" ry="6"/><path d="M11 22c1-8 17-8 18 0"/><path d="M12 31l-3 4M28 31l3 4"/>',
+tri:'<path d="M20 6L35 33H5z"/><circle cx="20" cy="26" r="2"/>',
+doc:'<path d="M10 4h14l8 8v24H10z"/><path d="M24 4v8h8M14 20h14M14 26h14M14 32h9"/>',
+video:'<rect x="4" y="9" width="24" height="22" rx="3"/><path d="M28 16l9-5v18l-9-5z"/>',
+person:'<circle cx="20" cy="13" r="6"/><path d="M8 36c0-9 24-9 24 0"/>',
+hall:'<path d="M4 16L20 6l16 10M8 16v16M16 16v16M24 16v16M32 16v16M4 34h32"/>',
+moon:'<path d="M28 6a14 14 0 1 0 8 22A12 12 0 0 1 28 6z"/>',
+scroll:'<path d="M10 8h20a4 4 0 0 1 4 4v20H14a4 4 0 0 1-4-4z"/><path d="M14 14h16M14 20h16M14 26h10"/>',
+orb:'<circle cx="20" cy="20" r="10"/><path d="M4 20h6M30 20h6M20 4v6M20 30v6"/>',
+eye:'<path d="M3 20s6-11 17-11 17 11 17 11-6 11-17 11S3 20 3 20z"/><circle cx="20" cy="20" r="5"/>'};
+return s+m[n]+'</svg>';}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var sea=document.getElementById("sea"),layer=document.getElementById("layer"),filt="all",seed=7;
+var BANDS=[[60,300],[390,800],[800,1400],[1400,2150],[2150,2800]];
+function build(){
+layer.innerHTML="";var W=sea.clientWidth,H=3000;sea.style.height=H+"px";
+var R=rng(seed),placed=[];
+D.forEach(function(it,idx){
+var tr=it.tier;if(tr>0&&tr<4&&R()<.3){tr+=R()<.5?-1:1}
+var b=BANDS[tr],x,y,tries=0,md=Math.min(150,W/3.2);
+do{x=60+R()*(W-120);y=b[0]+R()*(b[1]-b[0]);if(tr==0){x=W*.38+R()*W*.24}tries++;
+var ok=placed.every(function(p){return Math.hypot(p[0]-x,p[1]-y)>md});if(ok)break;if(tries%100==0)md*=.8}while(tries<500);
+placed.push([x,y]);
+var n=document.createElement("div");n.className="node";n.dataset.k=it.k;n.style.left=x+"px";n.style.top=y+"px";
+var c=COL[it.k];n.style.setProperty("--c",c);
+var bt=document.createElement("button");
+bt.style.setProperty("--d",(4+R()*5).toFixed(1)+"s");bt.style.setProperty("--l","-"+(R()*6).toFixed(1)+"s");
+bt.style.setProperty("--dx",((R()-.5)*34).toFixed(0)+"px");bt.style.setProperty("--dy",((R()-.3)*40).toFixed(0)+"px");
+bt.style.setProperty("--r0",((R()-.5)*8).toFixed(1)+"deg");bt.style.setProperty("--r1",((R()-.5)*12).toFixed(1)+"deg");
+bt.innerHTML='<div class="ic">'+icon(it.i,c)+'</div><div class="t">'+it.t+'</div>';
+bt.onclick=function(){open(it)};n.appendChild(bt);layer.appendChild(n)});
+for(var i=0;i<26;i++){var e=document.createElement("div");e.className="bub";var s=3+R()*9;e.style.cssText="left:"+(R()*100)+"%;width:"+s+"px;height:"+s+"px;animation-duration:"+(14+R()*20)+"s;animation-delay:-"+(R()*30)+"s";layer.appendChild(e)}
+[["Above water",30],["Waterline · what most people know",345],["Twilight zone",900],["The deep",1550],["The abyss",2250]].forEach(function(l){var d=document.createElement("div");d.className="lbl";d.style.top=l[1]+"px";d.textContent=l[0];layer.appendChild(d)});
+apply()}
+function apply(){document.querySelectorAll(".node").forEach(function(n){n.classList.toggle("dim",filt!="all"&&n.dataset.k!=filt)})}
+function open(it){var p=document.getElementById("panel");p.style.setProperty("--c",COL[it.k]);
+document.getElementById("pb").textContent=LAB[it.k];document.getElementById("pt").textContent=it.t;
+document.getElementById("pm").textContent=it.date;document.getElementById("pd").textContent=it.d;
+document.getElementById("pl").href=it.u;p.classList.add("open")}
+document.getElementById("x").onclick=function(){document.getElementById("panel").classList.remove("open")};
+var ch=document.getElementById("chips");
+[["all","All"],["doc","Documented"],["claim","Claims"],["skeptic","Skeptic views"],["shuf","🔀 Reshuffle depths"]].forEach(function(c){
+var b=document.createElement("button");b.className="chip"+(c[0]=="all"?" on":"");b.textContent=c[1];
+b.onclick=function(){if(c[0]=="shuf"){seed=Math.floor(Math.random()*99999);build();return}
+filt=c[0];document.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");apply()};ch.appendChild(b)});
+window.addEventListener("scroll",function(){var y=window.scrollY-sea.offsetTop+innerHeight/2;
+var i=y<330?0:y<800?1:y<1400?2:y<2150?3:4;document.getElementById("meter").textContent=TIERS[i]});
+var lw=0;window.addEventListener("resize",function(){if(Math.abs(sea.clientWidth-lw)>40){lw=sea.clientWidth;build()}});
+lw=sea.clientWidth;build();
+</script>
+</body>
+</html>
